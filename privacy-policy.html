@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy – ShiftPulse</title>
+  <style>
+    :root {
+      --primary: #1976D2;
+      --primary-dark: #0D47A1;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --badge-bg: #DCFCE7;
+      --badge-text: #166534;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #60A5FA;
+        --primary-dark: #3B82F6;
+        --bg: #0B1120;
+        --surface: #1E293B;
+        --text: #F1F5F9;
+        --text-muted: #94A3B8;
+        --border: #334155;
+        --badge-bg: #14532D;
+        --badge-text: #BBF7D0;
+      }
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+    .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    p, ul {
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+    ul {
+      padding-left: 1.5rem;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+    .highlight-card {
+      background-color: var(--bg);
+      border-left: 4px solid var(--primary);
+      padding: 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+    }
+    .highlight-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    th {
+      background-color: var(--bg);
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">100% On-Device & Zero-Telemetry</span>
+      <h1>ShiftPulse Privacy Policy</h1>
+      <p class="date">Effective Date: November 30, 2026 | Last Updated: November 30, 2026</p>
+    </header>
+
+    <div class="highlight-card">
+      <h3>Summary & Core Guarantee</h3>
+      <p><strong>ShiftPulse collects NO personal data, transmits NO analytics, serves NO advertisements, and requires NO user accounts.</strong> Everything you create—shift cycles, rosters, hours, notes, and alarms—is stored 100% locally on your device in an isolated SQLite database. The only network access the app makes is the optional purchase verification handled by Google Play.</p>
+    </div>
+
+    <h2>1. Data Collection & Processing</h2>
+    <p>We believe your work schedule and sleep patterns are deeply personal. Under Google Play's User Data Policy and GDPR regulations:</p>
+    <ul>
+      <li><strong>No Personal Identifiable Information (PII):</strong> We do not ask for or store your name, email address, phone number, location, or credentials.</li>
+      <li><strong>No Account Required:</strong> ShiftPulse works straight out of the box without registration, login, or social authentication.</li>
+      <li><strong>No Third-Party Analytics / Trackers:</strong> The application contains zero third-party telemetry, tracking, or crash analytics SDKs (no Firebase Analytics, no Facebook SDK, no AppsFlyer, etc.).</li>
+      <li><strong>No Advertising SDKs:</strong> There are no ad networks, interstitial ads, or tracking identifiers embedded in the app.</li>
+    </ul>
+
+    <h2>2. On-Device Storage (SQLite)</h2>
+    <p>All shift patterns, overrides, hourly earnings calculations, and automated alarm schedules are stored strictly inside your operating system's private app sandbox via SQLite (Drift ORM). This data is never sent to ShiftPulse or any third party. Note: the app permits Android Auto Backup, so if Google backup is enabled on your device, Android may include the app database in your device backup to your own Google account (encrypted and managed entirely by Google and your operating system, not by ShiftPulse). You can disable this in Android Settings &gt; Google &gt; Backup.</p>
+
+    <h2>3. Device Permissions & Usage Justification</h2>
+    <p>ShiftPulse requests only the minimum permissions necessary to function as an automated shift calendar and reliable alarm clock:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Permission</th>
+          <th>Technical Reason</th>
+          <th>Data Shared?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>USE_EXACT_ALARM</code> / <code>SCHEDULE_EXACT_ALARM</code></td>
+          <td>Required to wake the device at the exact millisecond configured by the user before their shift starts. Under Google Play's Exact Alarm Policy, ShiftPulse qualifies under the primary "Alarm clock and Calendar" exemption.</td>
+          <td><strong>No.</strong> Managed locally via Android <code>AlarmManager</code>.</td>
+        </tr>
+        <tr>
+          <td><code>RECEIVE_BOOT_COMPLETED</code></td>
+          <td>Required to reschedule upcoming alarms after your device is rebooted, ensuring shift workers never miss a shift after an overnight restart.</td>
+          <td><strong>No.</strong> Executed purely on-device.</td>
+        </tr>
+        <tr>
+          <td><code>POST_NOTIFICATIONS</code></td>
+          <td>Required to display the active alarm notification and shift reminder banners on Android 13+.</td>
+          <td><strong>No.</strong> Local system notifications only.</td>
+        </tr>
+        <tr>
+          <td><code>VIBRATE</code> & <code>WAKE_LOCK</code></td>
+          <td>Required to trigger physical vibration and sound playback when an alarm fires while the screen is off.</td>
+          <td><strong>No.</strong></td>
+        </tr>
+        <tr>
+          <td><code>READ_CALENDAR</code> / <code>WRITE_CALENDAR</code></td>
+          <td>Optional. Requested only if you choose to sync or export your shifts to your device calendar. ShiftPulse writes your shifts as events on-device; calendar data is processed only on your device and is not collected, uploaded, or shared.</td>
+          <td><strong>No.</strong> Read/written on-device only.</td>
+        </tr>
+        <tr>
+          <td><code>CAMERA</code></td>
+          <td>Optional. Used only to scan a QR code when importing a shift pattern shared by a coworker. Images are processed in memory and never stored or transmitted.</td>
+          <td><strong>No.</strong></td>
+        </tr>
+        <tr>
+          <td><code>USE_FULL_SCREEN_INTENT</code> / <code>FOREGROUND_SERVICE</code></td>
+          <td>Required to show the alarm screen over the lock screen and keep the alarm ringing until you dismiss it.</td>
+          <td><strong>No.</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. In-App Purchases (In-App Billing)</h2>
+    <p>ShiftPulse offers an optional one-time purchase ("ShiftPulse Lifetime") to unlock lifetime editing. Financial transactions, credit card handling, and billing validation are conducted entirely by <strong>Google Play Billing</strong> or the <strong>Samsung Galaxy Store</strong>. ShiftPulse does not process, receive, or store your payment card details. License verification is verified securely against the platform store client with zero external telemetry.</p>
+
+    <h2>5. Third-Party Services & Data Sharing</h2>
+    <p>ShiftPulse does <strong>NOT share, sell, rent, or trade</strong> any user data with third parties. No data is transmitted to external servers maintained by ShiftPulse or any affiliated organization.</p>
+
+    <h2>6. Children’s Privacy</h2>
+    <p>ShiftPulse is intended for shift workers and adults. We do not knowingly collect or solicit any information from children under the age of 13 (or under 16 in the European Union). Because no data is collected, no children's data can ever be harvested or disclosed.</p>
+
+    <h2>7. GDPR / CCPA Compliance</h2>
+    <p>Because ShiftPulse operates offline (except for purchase verification via Google Play) and does not collect or store personal data on remote servers:</p>
+    <ul>
+      <li><strong>Right to Access / Data Portability:</strong> All your data is stored locally in SQLite format and can be backed up or exported via standard device mechanisms.</li>
+      <li><strong>Right to Erasure:</strong> You can completely erase all data at any moment by clearing the app data in Android Settings or uninstalling the app.</li>
+    </ul>
+
+    <h2>8. Changes to this Privacy Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date. Continued use of ShiftPulse signifies acceptance of any modifications.</p>
+
+    <h2>9. Contact Us</h2>
+    <p>If you have any questions or concerns regarding this Privacy Policy, you may contact the development team at:</p>
+    <p><strong>Email:</strong> support@shiftpulse.app<br>
+    <strong>Website:</strong> https://shiftpulse.app</p>
+
+    <footer>
+      &copy; 2026 ShiftPulse. All rights reserved. Built with privacy and respect for shift workers worldwide.
+    </footer>
+  </div>
+</body>
+</html>
