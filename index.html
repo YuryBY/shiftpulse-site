@@ -3,231 +3,298 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy – ShiftPulse</title>
+  <title>ShiftPulse — Shift Work Calendar &amp; Automated Alarms</title>
+  <meta name="description" content="Stop setting alarms every evening. ShiftPulse maps your shift rotation, tracks pay &amp; night hours, and fires exact wake-up alarms 100% offline. No subscriptions.">
   <style>
     :root {
       --primary: #1976D2;
       --primary-dark: #0D47A1;
+      --accent: #0EA5E9;
       --bg: #F8FAFC;
       --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
       --text: #0F172A;
       --text-muted: #475569;
       --border: #E2E8F0;
-      --badge-bg: #DCFCE7;
-      --badge-text: #166534;
+      --badge-bg: #DBEAFE;
+      --badge-text: #1E40AF;
+      --ok-bg: #DCFCE7;
+      --ok-text: #166534;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --primary: #60A5FA;
         --primary-dark: #3B82F6;
+        --accent: #38BDF8;
         --bg: #0B1120;
         --surface: #1E293B;
+        --surface-soft: #0F172A;
         --text: #F1F5F9;
         --text-muted: #94A3B8;
         --border: #334155;
-        --badge-bg: #14532D;
-        --badge-text: #BBF7D0;
+        --badge-bg: #1E3A8A;
+        --badge-text: #BFDBFE;
+        --ok-bg: #14532D;
+        --ok-text: #BBF7D0;
       }
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 2rem 1rem;
     }
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
+    .wrap { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 1.25rem; align-items: center; font-size: 0.95rem; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: var(--primary); }
+    .hero {
       background: var(--surface);
-      border-radius: 16px;
-      padding: 2.5rem;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
       border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.75rem 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.08);
     }
-    header {
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 1.5rem;
-      margin-bottom: 2rem;
-    }
-    .badge {
+    .pill {
       display: inline-block;
-      padding: 0.25rem 0.75rem;
-      background-color: var(--badge-bg);
-      color: var(--badge-text);
-      border-radius: 9999px;
-      font-size: 0.85rem;
+      padding: 0.3rem 0.85rem;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-radius: 999px;
+      font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 0.75rem;
+      margin-bottom: 1rem;
     }
     h1 {
-      font-size: 2rem;
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      line-height: 1.15;
       font-weight: 800;
-      color: var(--text);
-      margin-bottom: 0.5rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
     }
-    .date {
+    .lead {
+      font-size: 1.12rem;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      max-width: 680px;
+      margin-bottom: 1.75rem;
+    }
+    .cta-row { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.78rem 1.35rem;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.96rem;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
     h2 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-top: 2rem;
-      margin-bottom: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 2.25rem 0 1rem;
+      letter-spacing: -0.02em;
     }
-    p, ul {
-      margin-bottom: 1rem;
-      color: var(--text);
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
     }
-    ul {
-      padding-left: 1.5rem;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
     }
-    li {
-      margin-bottom: 0.5rem;
-    }
-    .highlight-card {
-      background-color: var(--bg);
-      border-left: 4px solid var(--primary);
-      padding: 1.25rem;
-      border-radius: 0 8px 8px 0;
-      margin: 1.5rem 0;
-    }
-    .highlight-card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.4rem;
-    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.45rem; font-weight: 700; }
+    .card p { color: var(--text-muted); font-size: 0.94rem; }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 1.5rem 0;
-      font-size: 0.95rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 0.75rem;
     }
     th, td {
-      padding: 0.75rem 1rem;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
       text-align: left;
+      font-size: 0.95rem;
+    }
+    th { background: var(--surface-soft); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .faq-item {
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 0.75rem;
     }
-    th {
-      background-color: var(--bg);
-      font-weight: 600;
-    }
+    .faq-item strong { display: block; margin-bottom: 0.25rem; }
+    .faq-item p { color: var(--text-muted); font-size: 0.94rem; }
     footer {
-      margin-top: 3rem;
+      margin-top: 3.5rem;
       padding-top: 1.5rem;
       border-top: 1px solid var(--border);
-      text-align: center;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.9rem;
     }
+    footer a { color: var(--primary); text-decoration: none; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="badge">100% On-Device & Zero-Telemetry</span>
-      <h1>ShiftPulse Privacy Policy</h1>
-      <p class="date">Effective Date: November 30, 2026 | Last Updated: November 30, 2026</p>
-    </header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./">ShiftPulse</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Free vs Pro</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:mmfbahmutsk@gmail.com">Support</a>
+      </div>
+    </nav>
 
-    <div class="highlight-card">
-      <h3>Summary & Core Guarantee</h3>
-      <p><strong>ShiftPulse collects NO personal data, transmits NO analytics, serves NO advertisements, and requires NO user accounts.</strong> Everything you create—shift cycles, rosters, hours, notes, and alarms—is stored 100% locally on your device in an isolated SQLite database. The only network access the app makes is the optional purchase verification handled by Google Play.</p>
+    <section class="hero">
+      <span class="pill">100% Offline • Zero Telemetry • No Subscriptions</span>
+      <h1>Stop setting your alarm every night.</h1>
+      <p class="lead">
+        ShiftPulse maps any shift rotation (2/2, 3/3, 4/4, Pitman, DuPont, Continental, or custom),
+        tracks your pay &amp; night hours, and automatically fires exact wake-up alarms before every workday.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/YuryBY/shiftpulse">View Project on GitHub</a>
+        <a class="btn btn-secondary" href="privacy-policy.html">Zero-Telemetry Privacy Policy</a>
+      </div>
+    </section>
+
+    <h2 id="features">Built for real shift workers</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Exact Wake-Up Alarms</h3>
+        <p>Uses Android <code>AlarmManager.setAlarmClock</code> with rolling 180-day scheduling, reboot recovery, and MIUI/HyperOS guidance.</p>
+      </div>
+      <div class="card">
+        <h3>Any Rotation &amp; Fast Swaps</h3>
+        <p>Use built-in presets or build any 1–35+ day cycle. Paint shift overrides, sick days, vacations, and overtime in one tap.</p>
+      </div>
+      <div class="card">
+        <h3>Pay &amp; Premium Tracker</h3>
+        <p>Track hourly or per-shift pay with automatic night (22:00–06:00), overtime, and holiday multipliers (1.2x–2.5x).</p>
+      </div>
+      <div class="card">
+        <h3>3 Home Screen Widgets</h3>
+        <p>See Today + countdown + projected pay, Next 7 Days strip, and full Month mini-calendar right on your home screen.</p>
+      </div>
+      <div class="card">
+        <h3>Share With Family &amp; Crew</h3>
+        <p>Export a crisp PNG schedule card in one tap for WhatsApp or Telegram, or share exact rotation codes via QR code.</p>
+      </div>
+      <div class="card">
+        <h3>100% Private by Design</h3>
+        <p>No account, no cloud lock-in, no ads, and zero analytics SDKs. Everything lives in an on-device SQLite database.</p>
+      </div>
     </div>
 
-    <h2>1. Data Collection & Processing</h2>
-    <p>We believe your work schedule and sleep patterns are deeply personal. Under Google Play's User Data Policy and GDPR regulations:</p>
-    <ul>
-      <li><strong>No Personal Identifiable Information (PII):</strong> We do not ask for or store your name, email address, phone number, location, or credentials.</li>
-      <li><strong>No Account Required:</strong> ShiftPulse works straight out of the box without registration, login, or social authentication.</li>
-      <li><strong>No Third-Party Analytics / Trackers:</strong> The application contains zero third-party telemetry, tracking, or crash analytics SDKs (no Firebase Analytics, no Facebook SDK, no AppsFlyer, etc.).</li>
-      <li><strong>No Advertising SDKs:</strong> There are no ad networks, interstitial ads, or tracking identifiers embedded in the app.</li>
-    </ul>
-
-    <h2>2. On-Device Storage (SQLite)</h2>
-    <p>All shift patterns, overrides, hourly earnings calculations, and automated alarm schedules are stored strictly inside your operating system's private app sandbox via SQLite (Drift ORM). This data is never sent to ShiftPulse or any third party. Note: the app permits Android Auto Backup, so if Google backup is enabled on your device, Android may include the app database in your device backup to your own Google account (encrypted and managed entirely by Google and your operating system, not by ShiftPulse). You can disable this in Android Settings &gt; Google &gt; Backup.</p>
-
-    <h2>3. Device Permissions & Usage Justification</h2>
-    <p>ShiftPulse requests only the minimum permissions necessary to function as an automated shift calendar and reliable alarm clock:</p>
+    <h2 id="pricing">Free Forever vs. ShiftPulse Pro</h2>
     <table>
       <thead>
         <tr>
-          <th>Permission</th>
-          <th>Technical Reason</th>
-          <th>Data Shared?</th>
+          <th>Feature</th>
+          <th>Free Forever</th>
+          <th>ShiftPulse Pro (One-Time)</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><code>USE_EXACT_ALARM</code> / <code>SCHEDULE_EXACT_ALARM</code></td>
-          <td>Required to wake the device at the exact millisecond configured by the user before their shift starts. Under Google Play's Exact Alarm Policy, ShiftPulse qualifies under the primary "Alarm clock and Calendar" exemption.</td>
-          <td><strong>No.</strong> Managed locally via Android <code>AlarmManager</code>.</td>
+          <td>Main shift rotation + unlimited daily overrides</td>
+          <td>Included</td>
+          <td>Included</td>
         </tr>
         <tr>
-          <td><code>RECEIVE_BOOT_COMPLETED</code></td>
-          <td>Required to reschedule upcoming alarms after your device is rebooted, ensuring shift workers never miss a shift after an overnight restart.</td>
-          <td><strong>No.</strong> Executed purely on-device.</td>
+          <td>Automatic exact wake-up alarms</td>
+          <td>Included</td>
+          <td>Included</td>
         </tr>
         <tr>
-          <td><code>POST_NOTIFICATIONS</code></td>
-          <td>Required to display the active alarm notification and shift reminder banners on Android 13+.</td>
-          <td><strong>No.</strong> Local system notifications only.</td>
+          <td>Base hourly or per-shift pay summary</td>
+          <td>Included</td>
+          <td>Included</td>
         </tr>
         <tr>
-          <td><code>VIBRATE</code> & <code>WAKE_LOCK</code></td>
-          <td>Required to trigger physical vibration and sound playback when an alarm fires while the screen is off.</td>
-          <td><strong>No.</strong></td>
+          <td>Home screen widgets &amp; PNG schedule sharing</td>
+          <td>Included (with footer)</td>
+          <td>Clean PNG (no watermark)</td>
         </tr>
         <tr>
-          <td><code>READ_CALENDAR</code> / <code>WRITE_CALENDAR</code></td>
-          <td>Optional. Requested only if you choose to sync or export your shifts to your device calendar. ShiftPulse writes your shifts as events on-device; calendar data is processed only on your device and is not collected, uploaded, or shared.</td>
-          <td><strong>No.</strong> Read/written on-device only.</td>
+          <td>Unlimited saved rotation patterns</td>
+          <td>14-day trial</td>
+          <td>Included forever</td>
         </tr>
         <tr>
-          <td><code>CAMERA</code></td>
-          <td>Optional. Used only to scan a QR code when importing a shift pattern shared by a coworker. Images are processed in memory and never stored or transmitted.</td>
-          <td><strong>No.</strong></td>
+          <td>Night, overtime &amp; holiday pay multipliers (1.2x–2.5x)</td>
+          <td>14-day trial</td>
+          <td>Included forever</td>
         </tr>
         <tr>
-          <td><code>USE_FULL_SCREEN_INTENT</code> / <code>FOREGROUND_SERVICE</code></td>
-          <td>Required to show the alarm screen over the lock screen and keep the alarm ringing until you dismiss it.</td>
-          <td><strong>No.</strong></td>
+          <td>Custom alarm ringtones per shift &amp; evening reminder (21:00)</td>
+          <td>14-day trial</td>
+          <td>Included forever</td>
+        </tr>
+        <tr>
+          <td>System calendar sync, .ics export &amp; offline JSON backup</td>
+          <td>14-day trial</td>
+          <td>Included forever</td>
         </tr>
       </tbody>
     </table>
 
-    <h2>4. In-App Purchases (In-App Billing)</h2>
-    <p>ShiftPulse offers an optional one-time purchase ("ShiftPulse Lifetime") to unlock lifetime editing. Financial transactions, credit card handling, and billing validation are conducted entirely by <strong>Google Play Billing</strong> or the <strong>Samsung Galaxy Store</strong>. ShiftPulse does not process, receive, or store your payment card details. License verification is verified securely against the platform store client with zero external telemetry.</p>
-
-    <h2>5. Third-Party Services & Data Sharing</h2>
-    <p>ShiftPulse does <strong>NOT share, sell, rent, or trade</strong> any user data with third parties. No data is transmitted to external servers maintained by ShiftPulse or any affiliated organization.</p>
-
-    <h2>6. Children’s Privacy</h2>
-    <p>ShiftPulse is intended for shift workers and adults. We do not knowingly collect or solicit any information from children under the age of 13 (or under 16 in the European Union). Because no data is collected, no children's data can ever be harvested or disclosed.</p>
-
-    <h2>7. GDPR / CCPA Compliance</h2>
-    <p>Because ShiftPulse operates offline (except for purchase verification via Google Play) and does not collect or store personal data on remote servers:</p>
-    <ul>
-      <li><strong>Right to Access / Data Portability:</strong> All your data is stored locally in SQLite format and can be backed up or exported via standard device mechanisms.</li>
-      <li><strong>Right to Erasure:</strong> You can completely erase all data at any moment by clearing the app data in Android Settings or uninstalling the app.</li>
-    </ul>
-
-    <h2>8. Changes to this Privacy Policy</h2>
-    <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date. Continued use of ShiftPulse signifies acceptance of any modifications.</p>
-
-    <h2>9. Contact Us</h2>
-    <p>If you have any questions or concerns regarding this Privacy Policy, you may contact the development team at:</p>
-    <p><strong>Support:</strong> <a href="https://github.com/YuryBY/shiftpulse-site/issues">https://github.com/YuryBY/shiftpulse-site/issues</a><br>
-    <strong>Website:</strong> <a href="https://yuryby.github.io/shiftpulse-site/">https://yuryby.github.io/shiftpulse-site/</a></p>
+    <h2>FAQ</h2>
+    <div class="faq-item">
+      <strong>Will my alarms still work if I don't buy Pro?</strong>
+      <p>Yes. Your main rotation schedule, daily overrides, base earnings tracking, and automatic shift alarms remain free forever.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Is ShiftPulse a subscription?</strong>
+      <p>Never. ShiftPulse Pro is a single one-time purchase with a 14-day free Pro trial on install.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Where can I contact support or report an issue?</strong>
+      <p>Email <a href="mailto:mmfbahmutsk@gmail.com">mmfbahmutsk@gmail.com</a> or open an issue on <a href="https://github.com/YuryBY/shiftpulse-site/issues">GitHub Issues</a>.</p>
+    </div>
 
     <footer>
-      &copy; 2026 ShiftPulse. All rights reserved. Built with privacy and respect for shift workers worldwide.
+      <span>&copy; 2026 ShiftPulse</span>
+      <span>
+        <a href="privacy-policy.html">Privacy Policy</a> ·
+        <a href="mailto:mmfbahmutsk@gmail.com">mmfbahmutsk@gmail.com</a>
+      </span>
     </footer>
   </div>
 </body>
